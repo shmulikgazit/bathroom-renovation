@@ -267,6 +267,15 @@
           <span><label>זווית עדשה</label><b id="valFov">62°</b></span>
           <input type="range" id="rngFov" min="38" max="82" step="1" value="62" />
         </div>
+        <div class="slider-row">
+          <span><label>גובה עיניים</label><b id="valEye">145 ס״מ</b></span>
+          <input type="range" id="rngEye" min="90" max="190" step="5" value="145" />
+          <div style="display:flex;gap:4px;margin-top:3px;">
+            <button type="button" onclick="setEyeHeight(110)" style="flex:1;font-size:10.5px;padding:3px;">ישיבה (110)</button>
+            <button type="button" onclick="setEyeHeight(145)" style="flex:1;font-size:10.5px;padding:3px;">רגיל (145)</button>
+            <button type="button" onclick="setEyeHeight(170)" style="flex:1;font-size:10.5px;padding:3px;">גבוה (170)</button>
+          </div>
+        </div>
       </div>
 
       <div class="section">
@@ -976,12 +985,31 @@
       top:     { pos: [128, 620, 178], tgt: [128, 0, 179],   desc: 'מבט על — תכנית מלאה עם מידות' }
     };
 
+    let eyeHeight = 145;
+    let activeCamKey = 'doorway';
+    function setEyeHeight(h) {
+      eyeHeight = h;
+      document.getElementById('rngEye').value = h;
+      document.getElementById('valEye').textContent = h + ' ס״מ';
+      // Update live camera Y for interior eye-level views (doorway, reverse, toilet, shower)
+      if (['doorway', 'reverse', 'toilet', 'shower'].includes(activeCamKey)) {
+        camera.position.y = h;
+        controls.update();
+        if (activeCamKey === 'doorway') {
+          document.getElementById('camStatus').textContent = `גובה עיניים (${h} ס״מ) — מהדלת פנימה`;
+        }
+      }
+    }
+    document.getElementById('rngEye').addEventListener('input', (e) => setEyeHeight(Number(e.target.value)));
+
     function goCam(key) {
+      activeCamKey = key;
       const c = cams[key];
-      camera.position.set(...c.pos);
+      const y = ['doorway', 'reverse', 'toilet', 'shower'].includes(key) ? eyeHeight : c.pos[1];
+      camera.position.set(c.pos[0], y, c.pos[2]);
       controls.target.set(...c.tgt);
       controls.update();
-      document.getElementById('camStatus').textContent = c.desc;
+      document.getElementById('camStatus').textContent = key === 'doorway' ? `גובה עיניים (${eyeHeight} ס״מ) — מהדלת פנימה` : c.desc;
       document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === key));
 
       // Auto-hide ceiling for overhead views, while keeping all walls, doors & doorframes visible!
