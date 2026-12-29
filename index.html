@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beit Gazit — Bathroom Renovation</title>
+  <title>בית גזית — שיפוץ חדר הרחצה</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       background: #0f172a;
       color: #f1f5f9;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     header {
-      padding: 20px 16px 14px;
+      padding: 22px 16px 16px;
       text-align: center;
       background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
       border-bottom: 1px solid #1e293b;
     }
     header h1 {
       margin: 0 0 6px;
-      font-size: clamp(20px, 5vw, 28px);
+      font-size: clamp(21px, 5vw, 29px);
       font-weight: 700;
     }
     header p {
-      margin: 0 auto 14px;
-      max-width: 560px;
+      margin: 0 auto 16px;
+      max-width: 580px;
       color: #94a3b8;
-      font-size: 14px;
+      font-size: 14.5px;
     }
     .cta {
       display: inline-block;
@@ -37,7 +37,7 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 15px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
       transition: transform 0.15s, background 0.15s;
@@ -69,26 +69,25 @@
       object-fit: cover;
     }
     .card-body { padding: 12px 14px; }
-    .card-body h2 { margin: 0 0 4px; font-size: 15px; color: #f8fafc; }
-    .card-body p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .card-body h2 { margin: 0 0 4px; font-size: 15.5px; color: #f8fafc; }
+    .card-body p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
     .highlights {
       margin-top: 22px;
       background: #131c31;
       border: 1px solid #334155;
       border-radius: 14px;
-      padding: 16px;
+      padding: 16px 18px;
     }
-    .highlights h3 { margin: 0 0 10px; font-size: 15px; }
+    .highlights h3 { margin: 0 0 10px; font-size: 15.5px; }
     .highlights ul {
       margin: 0;
-      padding-left: 18px;
+      padding-right: 18px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 6px 18px;
+      gap: 7px 20px;
       font-size: 13.5px;
       color: #cbd5e1;
     }
-    /* Full-screen lightbox for phone/desktop tap-to-zoom */
     #lightbox {
       display: none;
       position: fixed;
@@ -109,7 +108,7 @@
     #lightbox button {
       position: absolute;
       top: 14px;
-      right: 16px;
+      left: 16px;
       background: #1e293b;
       color: #fff;
       border: 1px solid #475569;
@@ -122,62 +121,62 @@
 </head>
 <body>
   <header>
-    <h1>Beit Gazit — Bathroom Renovation</h1>
-    <p>Exact 1967 blueprint (<strong>257 × 400 cm</strong>) redesigned for warmth, comfort &amp; elder safety. Tap any render to zoom full-screen, or open the interactive 3D studio.</p>
-    <a href="studio.html" class="cta">Open Interactive 3D Studio →</a>
+    <h1>בית גזית — הדמיית שיפוץ חדר הרחצה</h1>
+    <p>לפי התכנית המקורית מ־1967 (<strong>257 × 400 ס״מ</strong>) — עיצוב חמים, נוח ובטיחותי לגיל השלישי. לחצו על כל תמונה להגדלה, או פתחו את מודל התלת־ממד האינטראקטיבי.</p>
+    <a href="studio.html" class="cta">לפתיחת מודל התלת־ממד האינטראקטיבי ←</a>
   </header>
 
   <div class="container">
     <div class="grid">
       <div class="card" onclick="openImg('render1.png')">
-        <img src="render1.png" alt="View 1 — Doorway Looking In" />
+        <img src="render1.png" alt="מבט 1 — כניסה מהדלת" />
         <div class="card-body">
-          <h2>1. Doorway In</h2>
-          <p>Walk-in shower on the left, oak vanity &amp; backlit mirror, double-sided toiletry niche, frosted daylight window &amp; indoor clotheslines.</p>
+          <h2>1. מבט מהכניסה</h2>
+          <p>מקלחון ללא מדרגה משמאל, ארון כיור צף ומראת LED, נישה דו־כיוונית לתמרוקים, חלון אור חלבי וחבלי כביסה פנימיים.</p>
         </div>
       </div>
 
       <div class="card" onclick="openImg('render4.png')">
-        <img src="render4.png" alt="View 4 — Shower Close-Up" />
+        <img src="render4.png" alt="מבט 2 — תקריב למקלחון" />
         <div class="card-body">
-          <h2>2. Shower Close-Up</h2>
-          <p>3-slat teak fold-down seat, certified grab-bar slide rail with adjustable handheld wand, thermostatic valve, double-tier niche &amp; linear drain.</p>
+          <h2>2. תקריב למקלחון</h2>
+          <p>מושב טיק מתקפל, מוט אחיזה מחוזק עם מתלה מתכוונן למזלף, ברז טרמוסטטי, נישה כפולה לשמפו ותעלת ניקוז שטוחה.</p>
         </div>
       </div>
 
       <div class="card" onclick="openImg('render3.png')">
-        <img src="render3.png" alt="View 3 — Toilet Alcove" />
+        <img src="render3.png" alt="מבט 3 — נישת השירותים" />
         <div class="card-body">
-          <h2>3. Toilet Alcove</h2>
-          <p>Hidden comfort-height wall-hung toilet (+45 cm), side grab bar, TP holder, bidet hand douche, 4 towel hooks &amp; laundry washer.</p>
+          <h2>3. נישת השירותים</h2>
+          <p>אסלה תלויה בגובה נוח (+45 ס״מ), ידית אחיזה, מתלה נייר טואלט, דוש היגייני (בידה), 4 מתלים למגבות ומכונת הכביסה.</p>
         </div>
       </div>
 
       <div class="card" onclick="openImg('render2.png')">
-        <img src="render2.png" alt="View 2 — From Laundry Bay" />
+        <img src="render2.png" alt="מבט 4 — ממרפסת השירות" />
         <div class="card-body">
-          <h2>4. From Laundry Bay</h2>
-          <p>Top-hung oak sliding door (zero floor track) separating the cozy winter bathroom from the laundry room &amp; louvered shutter windows.</p>
+          <h2>4. מבט מחדר הכביסה</h2>
+          <p>דלת הזזה עילית (ללא מסילה ברצפה) המפרידה בין חדר הרחצה החמים לחדר הכביסה והתריסים.</p>
         </div>
       </div>
     </div>
 
     <div class="highlights">
-      <h3>Key Elder-Safety &amp; Comfort Upgrades</h3>
+      <h3>שדרוגי בטיחות ונוחות עיקריים</h3>
       <ul>
-        <li><strong>No bathtub step-over:</strong> Zero-threshold 70 × 130 cm walk-in shower with flush linear drain &amp; collapsible silicone dam.</li>
-        <li><strong>Slatted teak fold-down seat:</strong> Warm spa feel; folds flat for full walker/wheelchair access.</li>
-        <li><strong>Inward-folding harmonica glass:</strong> Bi-directional hinges (opens inward daily, outward in an emergency).</li>
-        <li><strong>Grab-bar slide rail + swivel wand:</strong> Slides smoothly seated-to-standing height; aims left/right/up/down.</li>
-        <li><strong>Comfort-height toilet (+45 cm):</strong> Side support bar, TP holder &amp; personal-hygiene hand douche.</li>
-        <li><strong>Winter warmth &amp; quiet:</strong> Insulated divider wall with top-hung sliding door &amp; frosted daylight glass.</li>
+        <li><strong>ללא אמבטיה ומכשול:</strong> מקלחון פתוח 70×130 ס״מ ללא מדרגה, עם שיפוע לניקוז וסכר סיליקון מתקפל.</li>
+        <li><strong>מושב טיק מתקפל:</strong> נעים וחמים למגע, מתקפל צמוד לקיר ומפנה את כל שטח המקלחון.</li>
+        <li><strong>דלת הרמוניקה מתקפלת פנימה:</strong> צירים דו־כיווניים (קיפול יומיומי פנימה ופתיחה החוצה במקרה חירום).</li>
+        <li><strong>מוט אחיזה + מתלה מתכוונן:</strong> מזלף שנע בקלות מעלה/מטה ומתכוונן לכל זווית בישיבה או בעמידה.</li>
+        <li><strong>אסלה בגובה נוח (+45 ס״מ):</strong> כוללת ידית תמיכה בצד, מתלה נייר טואלט ודוש היגייני.</li>
+        <li><strong>חום ושקט בחורף:</strong> קיר מחיצה מבודד עם דלת הזזה עילית וחלון אור חלבי להכנסת אור טבעי.</li>
       </ul>
     </div>
   </div>
 
   <div id="lightbox" onclick="closeImg()">
-    <button onclick="closeImg()">✕ Close</button>
-    <img id="lightboxImg" src="" alt="Full screen render" />
+    <button onclick="closeImg()">✕ סגירה</button>
+    <img id="lightboxImg" src="" alt="הדמיה במסך מלא" />
   </div>
 
   <script>

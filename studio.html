@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beit Gazit — Architectural 3D Light-Render Studio</title>
+  <title>בית גזית — מודל תלת־ממד אינטראקטיבי</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -193,102 +193,101 @@
 <body>
   <header>
     <h1>
-      Beit Gazit — Architectural 3D Light-Render Studio
-      <span class="badge">Option B · Exact 1967 Blueprint (257 × 400 cm)</span>
+      בית גזית — מודל תלת־ממד אינטראקטיבי
+      <span class="badge">אופציה ב׳ · תכנית 1967 (257 × 400 ס״מ)</span>
     </h1>
     <div class="toolbar">
-      <a href="index.html" style="text-decoration:none;"><button>← Renders</button></a>
-      <button id="btnDrawer">☰ Controls</button>
-      <button id="btnToggleDoor" class="active">🚪 Fold Harmonica Door Open</button>
-      <button id="btnToggleSeat" class="active">🪑 Fold Seat Up</button>
-      <button id="btnToggleSlide" class="active">⇆ Open Laundry Slider</button>
-      <button id="btnCapture" class="primary">📷 Export PNG</button>
+      <a href="index.html" style="text-decoration:none;"><button>→ להדמיות</button></a>
+      <button id="btnDrawer">☰ פקדים</button>
+      <button id="btnToggleDoor" class="active">🚪 קיפול דלת הרמוניקה</button>
+      <button id="btnToggleSeat" class="active">🪑 קיפול מושב הטיק</button>
+      <button id="btnToggleSlide" class="active">⇆ פתיחת דלת כביסה</button>
+      <button id="btnCapture" class="primary">📷 שמירת תמונה</button>
     </div>
   </header>
 
   <div class="cam-bar">
     <div class="cam-group">
-      <strong style="color:#94a3b8;margin-right:4px;">Camera Views:</strong>
-      <button data-cam="doorway" class="active">1. Doorway In</button>
-      <button data-cam="reverse">2. From Laundry Bay</button>
-      <button data-cam="toilet">3. Toilet Alcove</button>
-      <button data-cam="shower">4. Shower Close-Up</button>
-      <button data-cam="cutaway">5. 3D Cutaway</button>
-      <button data-cam="top">6. Top-Down</button>
+      <strong style="color:#94a3b8;margin-left:4px;">זוויות צפייה:</strong>
+      <button data-cam="doorway" class="active">1. מהכניסה</button>
+      <button data-cam="reverse">2. מחדר הכביסה</button>
+      <button data-cam="toilet">3. נישת השירותים</button>
+      <button data-cam="shower">4. תקריב למקלחון</button>
+      <button data-cam="cutaway">5. מבט תלת־ממד</button>
+      <button data-cam="top">6. מבט על (תכנית)</button>
     </div>
-    <div style="color:#94a3b8;font-size:11px;" id="camStatus">Eye-level view (145 cm) — exact doorway orientation</div>
+    <div style="color:#94a3b8;font-size:11px;" id="camStatus">גובה עיניים (145 ס״מ) — מהדלת פנימה</div>
   </div>
 
   <main>
     <aside>
       <div class="section">
-        <h2>Option B Features</h2>
+        <h2>אפשרויות ותנועה</h2>
         <div class="toggle-list">
           <div class="slider-row" style="margin-bottom:4px;">
-            <span><label>Harmonica Door</label><b id="valDoor">0% (Closed)</b></span>
+            <span><label>דלת הרמוניקה</label><b id="valDoor">0% (סגור)</b></span>
             <input type="range" id="rngDoor" min="0" max="100" step="1" value="0" />
           </div>
           <div class="slider-row" style="margin-bottom:4px;">
-            <span><label>Teak Folding Seat</label><b id="valSeat">Down (Ready)</b></span>
+            <span><label>מושב טיק מתקפל</label><b id="valSeat">פתוח (לישיבה)</b></span>
             <input type="range" id="rngSeat" min="0" max="100" step="1" value="0" />
           </div>
           <div class="slider-row" style="margin-bottom:4px;">
-            <span><label>Main Door</label><b id="valMainDoor">Open</b></span>
+            <span><label>דלת ראשית</label><b id="valMainDoor">פתוחה</b></span>
             <input type="range" id="rngMainDoor" min="0" max="100" step="1" value="100" />
           </div>
           <div class="slider-row" style="margin-bottom:4px;">
-            <span><label>WC Room Door</label><b id="valWcDoor">Open</b></span>
+            <span><label>דלת שירותים</label><b id="valWcDoor">פתוחה</b></span>
             <input type="range" id="rngWcDoor" min="0" max="100" step="1" value="100" />
           </div>
-          <label><input type="checkbox" id="chkWinterWall" checked /> Winter Divider Wall + Slider</label>
+          <label><input type="checkbox" id="chkWinterWall" checked /> קיר מחיצה + דלת הזזה לחורף</label>
           <div class="slider-row" style="margin-bottom:4px;">
-            <span><label>Laundry Sliding Door</label><b id="valSlide">Closed (Warm)</b></span>
+            <span><label>דלת הזזה לכביסה</label><b id="valSlide">סגור (חמים)</b></span>
             <input type="range" id="rngSlide" min="0" max="100" step="1" value="0" />
           </div>
-          <label><input type="checkbox" id="chkFoldSeat" checked /> Teak Fold-Down Seat (vs. Bench)</label>
-          <label><input type="checkbox" id="chkCircle" /> Show 150cm Mobility Circle</label>
-          <label><input type="checkbox" id="chkDims" /> Show Dimensions (cm)</label>
-          <label><input type="checkbox" id="chkCeiling" checked /> Show Ceiling &amp; Recessed LEDs</label>
-          <label><input type="checkbox" id="chkDoorWall" /> Cutaway Outer Walls</label>
+          <label><input type="checkbox" id="chkFoldSeat" checked /> מושב טיק מתקפל (מול ספסל בנוי)</label>
+          <label><input type="checkbox" id="chkCircle" /> הצג מעגל תנועה (150 ס״מ)</label>
+          <label><input type="checkbox" id="chkDims" /> הצג מידות (ס״מ)</label>
+          <label><input type="checkbox" id="chkCeiling" checked /> הצג תקרה ותאורה</label>
+          <label><input type="checkbox" id="chkDoorWall" /> הסתר קירות חיצוניים</label>
         </div>
       </div>
 
       <div class="section">
-        <h2>Lighting &amp; Lens</h2>
+        <h2>תאורה ועדשה</h2>
         <div class="slider-row">
-          <span><label>Daylight (Window)</label><b id="valSun">1.15</b></span>
+          <span><label>אור יום (חלון)</label><b id="valSun">1.15</b></span>
           <input type="range" id="rngSun" min="0.2" max="2.2" step="0.05" value="1.15" />
         </div>
         <div class="slider-row">
-          <span><label>Warm Ceiling LEDs</label><b id="valLed">0.70</b></span>
+          <span><label>תאורת LED חמה</label><b id="valLed">0.70</b></span>
           <input type="range" id="rngLed" min="0.0" max="1.6" step="0.05" value="0.70" />
         </div>
         <div class="slider-row">
-          <span><label>Field of View (Lens)</label><b id="valFov">62°</b></span>
+          <span><label>זווית עדשה</label><b id="valFov">62°</b></span>
           <input type="range" id="rngFov" min="38" max="82" step="1" value="62" />
         </div>
       </div>
 
       <div class="section">
-        <h2>Finish Palette</h2>
+        <h2>גווני חיפוי</h2>
         <div class="cam-group">
-          <button data-pal="sand" class="active" style="font-size:11px;padding:4px 7px;">Warm Sand</button>
-          <button data-pal="gray" style="font-size:11px;padding:4px 7px;">Modern Gray</button>
-          <button data-pal="ivory" style="font-size:11px;padding:4px 7px;">Soft Ivory</button>
+          <button data-pal="sand" class="active" style="font-size:11px;padding:4px 7px;">חול חם</button>
+          <button data-pal="gray" style="font-size:11px;padding:4px 7px;">אפור מודרני</button>
+          <button data-pal="ivory" style="font-size:11px;padding:4px 7px;">שנהב רך</button>
         </div>
       </div>
 
       <div class="note">
-        <strong>Exact Workflow:</strong><br/>
-        1. Pick a camera angle (or orbit freely).<br/>
-        2. Toggle bench / glass / lighting.<br/>
-        3. Click <strong>Export Current View (PNG)</strong>.<br/>
-        4. Share the PNG back here to turn that exact angle into a <strong>photorealistic render</strong>!
+        <strong>שימוש בטלפון / מחשב:</strong><br/>
+        • גררו לסיבוב 360°<br/>
+        • צבטו / גלגלו לזום<br/>
+        • בחרו זווית צפייה למעלה או הפעילו את הדלתות והמושב!
       </div>
     </aside>
 
     <div id="viewport">
-      <div class="hint">Drag to orbit · Right-drag to pan · Scroll to zoom · Exact 1967 blueprint: 257 × 400 × 260 cm (220 bath + 10 wall + 120 laundry + 50 lines)</div>
+      <div class="hint">גרירה לסיבוב · גלילה/צביטה לזום · מידות מקוריות 1967: 257 × 400 × 260 ס״מ</div>
     </div>
   </main>
 
@@ -665,9 +664,9 @@
       leaf1Pivot.rotation.y = -theta;      // negative Y-rot swings -Z vector toward +X (East = INWARD into shower!)
       leaf2Pivot.rotation.y = 2 * theta;   // Leaf 2 counter-folds flat accordion-style inside the shower
       const pct = Math.round(p * 100);
-      document.getElementById('valDoor').textContent = pct === 0 ? '0% (Closed)' : pct === 100 ? '100% (Wide Open)' : pct + '%';
+      document.getElementById('valDoor').textContent = pct === 0 ? '0% (סגור)' : pct === 100 ? '100% (פתוח לגמרי)' : pct + '%';
       document.getElementById('rngDoor').value = pct;
-      document.getElementById('btnToggleDoor').textContent = doorTarget > 0.5 ? '🚪 Close Harmonica Door' : '🚪 Fold Harmonica Door Open';
+      document.getElementById('btnToggleDoor').textContent = doorTarget > 0.5 ? '🚪 סגירת דלת הרמוניקה' : '🚪 קיפול דלת הרמוניקה';
     }
 
     // Bench options: Built-in tiled bench vs. Slatted Teak Fold-Down Seat (mounted on solid North wall, DEFAULT!)
@@ -703,9 +702,9 @@
       // Negative rotation.x flips the +Z seat slats UP against the North wall (+Y)
       seatPivot.rotation.x = -p * (86 * Math.PI / 180);
       const pct = Math.round(p * 100);
-      document.getElementById('valSeat').textContent = pct === 0 ? 'Down (Ready)' : pct === 100 ? 'Folded Up' : pct + '%';
+      document.getElementById('valSeat').textContent = pct === 0 ? 'פתוח (לישיבה)' : pct === 100 ? 'מקופל' : pct + '%';
       document.getElementById('rngSeat').value = pct;
-      document.getElementById('btnToggleSeat').textContent = seatTarget > 0.5 ? '🪑 Put Seat Down' : '🪑 Fold Seat Up';
+      document.getElementById('btnToggleSeat').textContent = seatTarget > 0.5 ? '🪑 הורדת מושב הטיק' : '🪑 קיפול מושב הטיק';
     }
 
     // --- Certified Grab-Bar Slide Rail + Adjustable Swivel Handheld Holder (facing the user/bench) ---
@@ -905,9 +904,9 @@
       // Slides cleanly left across the right wall (x=83 -> x=-2)
       slideDoorGrp.position.x = 83 - p * 85;
       const pct = Math.round(p * 100);
-      document.getElementById('valSlide').textContent = pct < 2 ? 'Closed (Warm)' : pct > 98 ? 'Open' : pct + '%';
+      document.getElementById('valSlide').textContent = pct < 2 ? 'סגור (חמים)' : pct > 98 ? 'פתוח' : pct + '%';
       document.getElementById('rngSlide').value = pct;
-      document.getElementById('btnToggleSlide').textContent = slideTarget > 0.5 ? '⇆ Close Laundry Slider' : '⇆ Open Laundry Slider';
+      document.getElementById('btnToggleSlide').textContent = slideTarget > 0.5 ? '⇆ סגירת דלת כביסה' : '⇆ פתיחת דלת כביסה';
     }
 
     // Optional 150cm Mobility Turning Circle
@@ -951,30 +950,30 @@
       dimsGrp.add(m);
     }
     // Overall Room Dimensions (Exact 1967 Blueprint: 257 × 400 cm)
-    makeDimLabel('W: 257 cm', 128.5, -24, '#0284c7', '#fff', 62, 20);
-    makeDimLabel('D: 400 cm', -30, 200, '#0284c7', '#fff', 62, 20);
-    makeDimLabel('Lines Niche 50 cm', 128.5, 375, 'rgba(180,83,9,0.92)', '#fff', 82, 17);
+    makeDimLabel('רוחב: 257 ס״מ', 128.5, -24, '#0284c7', '#fff', 66, 20);
+    makeDimLabel('עומק: 400 ס״מ', -30, 200, '#0284c7', '#fff', 66, 20);
+    makeDimLabel('נישת חבלים 50 ס״מ', 128.5, 375, 'rgba(180,83,9,0.92)', '#fff', 84, 17);
     // Zones & Fixtures
-    makeDimLabel('WC 80×130', 40, 65);
-    makeDimLabel('Main Bath 220 cm', 128.5, 175, 'rgba(21,128,61,0.9)', '#fff', 80, 18);
-    makeDimLabel('Shower 70×130', 220, 68);
-    makeDimLabel('Vanity 90×55', 222, 178);
-    makeDimLabel('Toilet 80 cm', 42, 185);
-    makeDimLabel('Slider 85', 128.5, 259, 'rgba(180,83,9,0.92)', '#fff', 50, 16);
-    makeDimLabel('Washer 62×62', 36, 305);
-    makeDimLabel('Sink 80×40', 232, 312);
-    makeDimLabel('Laundry 120 + 50', 128.5, 322, 'rgba(21,128,61,0.9)', '#fff', 82, 18);
+    makeDimLabel('שירותים 80×130', 40, 65);
+    makeDimLabel('חדר רחצה 220 ס״מ', 128.5, 175, 'rgba(21,128,61,0.9)', '#fff', 82, 18);
+    makeDimLabel('מקלחון 70×130', 220, 68);
+    makeDimLabel('כיור 90×55', 222, 178);
+    makeDimLabel('אסלה 80 ס״מ', 42, 185);
+    makeDimLabel('דלת הזזה 85', 128.5, 259, 'rgba(180,83,9,0.92)', '#fff', 56, 16);
+    makeDimLabel('מכונת כביסה 62×62', 36, 305);
+    makeDimLabel('כיור כביסה 80×40', 232, 312);
+    makeDimLabel('כביסה 120 + 50', 128.5, 322, 'rgba(21,128,61,0.9)', '#fff', 82, 18);
     dimsGrp.visible = false;
     scene.add(dimsGrp);
 
     // --- Camera Presets ---
     const cams = {
-      doorway: { pos: [128, 145, 18],  tgt: [128, 125, 260], desc: 'Eye-level view (145 cm) — exact doorway orientation (toilet hidden on right!)' },
-      reverse: { pos: [128, 145, 342], tgt: [128, 115, 60],  desc: 'Looking back from the indoor laundry bay toward the entrance door' },
-      toilet:  { pos: [195, 138, 190], tgt: [30, 65, 185],   desc: 'Standing by the vanity looking straight into the hidden toilet alcove' },
-      shower:  { pos: [108, 138, 86],  tgt: [248, 112, 72],  desc: 'Close-up facing the bench, grab-bar slide rail & adjustable handheld bracket' },
-      cutaway: { pos: [-60, 470, -90], tgt: [128, 60, 175],  desc: 'Elevated 3D overview — all walls, both doors & doorframes visible' },
-      top:     { pos: [128, 620, 178], tgt: [128, 0, 179],   desc: 'Straight top-down architectural floor plan view (all walls & doors)' }
+      doorway: { pos: [128, 145, 18],  tgt: [128, 125, 260], desc: 'גובה עיניים (145 ס״מ) — מהדלת פנימה' },
+      reverse: { pos: [128, 145, 342], tgt: [128, 115, 60],  desc: 'מבט מחדר הכביסה לכיוון הכניסה' },
+      toilet:  { pos: [195, 138, 190], tgt: [30, 65, 185],   desc: 'מבט מארון הכיור אל נישת השירותים' },
+      shower:  { pos: [108, 138, 86],  tgt: [248, 112, 72],  desc: 'תקריב למושב הטיק, מוט האחיזה והמזלף המתכוונן' },
+      cutaway: { pos: [-60, 470, -90], tgt: [128, 60, 175],  desc: 'מבט תלת־ממד כללי (כל הקירות והדלתות גלויים)' },
+      top:     { pos: [128, 620, 178], tgt: [128, 0, 179],   desc: 'מבט על — תכנית מלאה עם מידות' }
     };
 
     function goCam(key) {
@@ -1025,12 +1024,12 @@
     let wcDoorProgress = 1, wcDoorTarget = 1;
     function applyMainDoor(p) {
       mainDoorPivot.rotation.y = -p * (85 * Math.PI / 180);
-      document.getElementById('valMainDoor').textContent = p < 0.02 ? 'Closed' : p > 0.98 ? 'Open' : Math.round(p * 100) + '%';
+      document.getElementById('valMainDoor').textContent = p < 0.02 ? 'סגורה' : p > 0.98 ? 'פתוחה' : Math.round(p * 100) + '%';
       document.getElementById('rngMainDoor').value = Math.round(p * 100);
     }
     function applyWcDoor(p) {
       wcDoorPivot.rotation.y = -p * (85 * Math.PI / 180);
-      document.getElementById('valWcDoor').textContent = p < 0.02 ? 'Closed' : p > 0.98 ? 'Open' : Math.round(p * 100) + '%';
+      document.getElementById('valWcDoor').textContent = p < 0.02 ? 'סגורה' : p > 0.98 ? 'פתוחה' : Math.round(p * 100) + '%';
       document.getElementById('rngWcDoor').value = Math.round(p * 100);
     }
     document.getElementById('rngMainDoor').addEventListener('input', (e) => {
